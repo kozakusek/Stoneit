@@ -1,3 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Stoneit</string>
+    <string name="today_empty">Nothing here yet</string>
+    <string name="new_habit">New habit</string>
 </resources>
