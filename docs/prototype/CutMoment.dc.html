@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The moment before</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./stoneit.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Shantell+Sans:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="width: 390px; height: 844px; overflow: hidden; padding: 20px 20px 28px; display: flex; flex-direction: column">
+<header style="display: flex; justify-content: space-between; align-items: center; height: 48px"><span style="padding-left: 4px; font-size: 18px; font-weight: 700">Coffee</span><a href="CutDetail.dc.html" style="height: 48px; padding: 0 8px; display: flex; align-items: center; font-weight: 600; color: var(--sub)">Close</a></header>
+<sc-if value="{{asking}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 28px; text-align: center">
+<div role="img" aria-label="2 of at most 3 today" style="display: flex; gap: 12px"><span style="width: 50px; height: 74px; border-radius: var(--rc); background: var(--sand)"></span><span style="width: 50px; height: 74px; border-radius: var(--rc); background: var(--sand)"></span><span style="width: 50px; height: 74px; border-radius: var(--rc); border: 2.5px solid var(--sub)"></span></div>
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: center">
+<h1 style="margin: 0; font-size: 32px; line-height: 1.2; font-weight: 700">Mint tea instead?</h1>
+<p style="margin: 0; font-size: 18px; color: var(--sub)">Two coffees today, out of three</p>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<button type="button" onClick="{{pass}}" style="height: 64px; border: 0; border-radius: var(--rb); background: var(--sand); color: var(--onsand); font-size: 18px; font-weight: 700">Not this time</button>
+<button type="button" onClick="{{have}}" aria-disabled="{{waiting}}" style="{{haveStyle}}">{{haveText}}</button>
+</div>
+<p style="margin: 0; height: 52px; display: grid; place-items: end center; font-size: 14px; color: var(--sub)">Both answers are fine to record.</p>
+</sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div role="status" style="flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 28px; text-align: center">
+<div aria-hidden="true" style="display: flex; gap: 12px"><sc-for list="{{blocks}}" as="b" hint-placeholder-count="3"><span style="{{b.style}}"></span></sc-for></div>
+<div style="display: flex; flex-direction: column; gap: 10px; align-items: center"><h1 style="margin: 0; font-size: 32px; line-height: 1.2; font-weight: 700">{{title}}</h1><p style="margin: 0; font-size: 18px; color: var(--sub)">{{text}}</p></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px"><a href="Main.dc.html" style="height: 64px; border-radius: var(--rb); background: var(--sand); color: var(--onsand); display: grid; place-items: center; font-size: 18px; font-weight: 700">Done</a><button type="button" onClick="{{undo}}" style="height: 52px; border: 0; background: none; font-weight: 600; color: var(--sub)">Undo</button></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"pause":{"editor":"int","default":10,"min":0,"max":30,"unit":"s"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { left: props.pause ?? 10, r: null }; }
+  componentDidMount() { this.t = setInterval(() => { if (this.state.left > 0) this.setState({ left: this.state.left - 1 }); else clearInterval(this.t); }, 1000); }
+  componentWillUnmount() { clearInterval(this.t); }
+  renderVals() {
+    const s = this.state, w = s.left > 0, had = s.r === 'had';
+    return {
+      themeClass: this.props.theme === 'dark' ? 'app-dark' : 'app-light',
+      asking: !s.r, done: !!s.r, waiting: w,
+      pass: () => this.setState({ r: 'pass' }), have: () => { if (!w) this.setState({ r: 'had' }); }, undo: () => this.setState({ r: null }),
+      haveText: w ? `Have it, in ${s.left}` : 'Have it',
+      haveStyle: `height:64px;border:1.5px solid var(--sub);border-radius:var(--rb);background:none;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--${w ? 'sub' : 'ink'})`,
+      title: had ? 'Three of three today' : 'Passed on one', text: had ? 'Recorded at 14:20' : 'That makes six this week',
+      blocks: [0, 1, 2].map((k) => { const on = k < (had ? 3 : 2); return { style: `width:50px;height:74px;border-radius:var(--rc);border:2.5px solid var(--${on ? 'sand' : 'sub'});background:${on ? 'var(--sand)' : 'transparent'};${had && k === 2 ? 'animation:app-settle .36s cubic-bezier(.2,.8,.3,1)' : ''}` }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

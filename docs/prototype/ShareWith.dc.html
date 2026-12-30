@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What I share with Ola</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./stoneit.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Shantell+Sans:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="width: 390px; height: 844px; overflow: hidden; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 14px">
+<header style="display: flex; align-items: center; gap: 4px; height: 48px; margin-left: -12px">
+<a href="People.dc.html" aria-label="Back to People" style="width: 48px; height: 48px; display: grid; place-items: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.200 5.100c-2.400 2.200-4.700 4.500-7 7 2.300 2.200 4.600 4.500 6.900 6.900"></path></svg></a>
+<h1 style="margin: 0; font-size: 28px; font-weight: 700">Sharing with Ola</h1>
+</header>
+<section style="border-radius: var(--rp); background: var(--card); padding: 0 16px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<div role="group" aria-label="{{r.name}}" style="{{r.style}}">
+<span style="font-weight: 600">{{r.name}}</span>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{r.levels}}" as="l" hint-placeholder-count="3"><button type="button" onClick="{{l.pick}}" aria-pressed="{{l.on}}" style="{{l.style}}">{{l.label}}</button></sc-for>
+</div>
+</div>
+</sc-for>
+</section>
+<section aria-live="polite" style="flex: 1; min-height: 0; border: 1.5px dashed var(--sub); border-radius: var(--rp); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: var(--sub)">What Ola will see</h2>
+<sc-for list="{{seen}}" as="v" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; gap: 10px"><span style="font-weight: 600">{{v.name}}</span><span style="color: var(--sub)">{{v.text}}</span></div></sc-for>
+<sc-if value="{{nothing}}" hint-placeholder-val="{{ false }}"><span>Nothing. Every habit is private.</span></sc-if>
+</section>
+<button type="button" onClick="{{stop}}" style="flex: none; height: 52px; border: 1.5px solid var(--sub); border-radius: var(--rb); background: none; font-weight: 600">Stop sharing everything</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { v: { Vitamins: 0, Stretch: 1, Water: 0, Walk: 2, Coffee: 0 } }; }
+  renderVals() {
+    const v = this.state.v, names = Object.keys(v);
+    const T = { Vitamins: ['Goal not met yet', '1 of 2 today'], Stretch: ['Goal not met yet', '0 of 1 today'], Water: ['Goal not met yet', '4 of 6 today'], Walk: ['Goal not met yet', '2 of 3 this week'], Coffee: ['Within limit', '1 of 3 today'] };
+    const L = ['Private', 'Goal only', 'Progress'];
+    return {
+      themeClass: this.props.theme === 'dark' ? 'app-dark' : 'app-light',
+      rows: names.map((name, i) => ({ name, style: `height:92px;display:flex;flex-direction:column;justify-content:center;gap:4px;${i ? 'border-top:1px solid var(--line)' : ''}`,
+        levels: L.map((label, k) => ({ label, on: v[name] === k, pick: () => this.setState({ v: { ...this.state.v, [name]: k } }), style: `height:44px;padding:0;border-radius:var(--rc);font-size:15px;font-weight:600;border:1.5px solid var(--${v[name] === k ? 'blue' : 'line'});background:${v[name] === k ? 'var(--bluesoft)' : 'transparent'}` })) })),
+      seen: names.filter((n) => v[n]).map((n) => ({ name: n, text: T[n][v[n] - 1] })),
+      nothing: names.every((n) => !v[n]),
+      stop: () => this.setState({ v: Object.fromEntries(names.map((n) => [n, 0])) })
+    };
+  }
+}
+</script>
+</body>
+</html>

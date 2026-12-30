@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Clock for any time</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./stoneit.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Shantell+Sans:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="{{themeClass}}" role="dialog" aria-label="Choose a time" style="width: 390px; height: 548px; overflow: hidden; padding: 18px 20px 22px; background: var(--card); border-radius: 24px 24px 0 0; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<div style="display: flex; align-items: center; gap: 6px; font-size: 40px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums">
+<button type="button" onClick="{{pickHours}}" aria-pressed="{{onHours}}" aria-label="{{hourLabel}}" style="{{hourStyle}}">{{hh}}</button><span aria-hidden="true">:</span><button type="button" onClick="{{pickMinutes}}" aria-pressed="{{onMinutes}}" aria-label="{{minuteLabel}}" style="{{minuteStyle}}">{{mm}}</button>
+</div>
+<sc-if value="{{dial}}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; flex: none; width: 300px; height: 300px; border-radius: 50%; background: var(--bg)">
+<span aria-hidden="true" style="{{hand}}"></span><span aria-hidden="true" style="position: absolute; left: 145px; top: 145px; width: 10px; height: 10px; border-radius: 50%; background: var(--blue)"></span>
+<sc-for list="{{nums}}" as="n" hint-placeholder-count="12"><button type="button" onClick="{{n.pick}}" aria-pressed="{{n.on}}" aria-label="{{n.aria}}" style="{{n.style}}">{{n.label}}</button></sc-for>
+</div>
+</sc-if>
+<sc-if value="{{typing}}" hint-placeholder-val="{{ false }}">
+<label style="width: 100%; height: 300px; display: flex; flex-direction: column; justify-content: center; gap: 10px; font-weight: 600">Type the time
+<input type="time" value="{{typed}}" onInput="{{type}}" style="width: 100%; height: 64px; padding: 0 18px; border: 2px solid var(--sub); border-radius: var(--rc); background: var(--card); font-size: 28px; font-weight: 700">
+</label>
+</sc-if>
+<div style="width: 100%; display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 8px">
+<button type="button" onClick="{{back1}}" aria-label="One minute earlier" style="height: 46px; padding: 0; border: 1.5px solid var(--line); border-radius: var(--rc); background: none; font-weight: 600">−1 min</button>
+<button type="button" onClick="{{swap}}" style="height: 46px; padding: 0; border: 1.5px solid var(--line); border-radius: var(--rc); background: none; font-weight: 600">{{swapText}}</button>
+<button type="button" onClick="{{on1}}" aria-label="One minute later" style="height: 46px; padding: 0; border: 1.5px solid var(--line); border-radius: var(--rc); background: none; font-weight: 600">+1 min</button>
+</div>
+<div style="width: 100%; display: grid; grid-template-columns: 1fr 1.6fr; gap: 8px">
+<button type="button" onClick="{{close}}" style="height: 54px; border: 0; background: none; font-weight: 600">Cancel</button>
+<button type="button" onClick="{{done}}" style="height: 54px; border: 0; border-radius: var(--rb); background: var(--blue); color: var(--onblue); font-size: 18px; font-weight: 700">Use {{hh}}:{{mm}}</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"value":{"editor":null},"onPick":{"editor":null},"onClose":{"editor":null},"$preview":{"width":390,"height":548}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { m: props.value ?? 1115, part: 'h', dial: true }; }
+  renderVals() {
+    const s = this.state, h = Math.floor(s.m / 60), mi = s.m % 60, hours = s.part === 'h', p2 = (n) => String(n).padStart(2, '0');
+    const set = (m) => this.setState({ m: (m + 1440) % 1440 });
+    const R = (inner) => inner ? 84 : 128;
+    const place = (a, r, on, small) => `position:absolute;left:${150 + r * Math.sin(a) - 21}px;top:${150 - r * Math.cos(a) - 21}px;width:42px;height:42px;padding:0;border:0;border-radius:${on ? 'var(--rs)' : '50%'};font-size:${small ? 15 : 17}px;font-weight:600;font-variant-numeric:tabular-nums;background:${on ? 'var(--blue)' : 'transparent'};color:var(--${on ? 'onblue' : 'ink'})`;
+    const nums = hours
+      ? Array.from({ length: 24 }, (_, k) => ({ label: p2(k), aria: `${k} hours`, on: k === h, pick: () => { this.setState({ m: k * 60 + mi, part: 'm' }); }, style: place((k % 12) * Math.PI / 6, R(k > 11), k === h, k > 11) }))
+      : Array.from({ length: 12 }, (_, k) => ({ label: p2(k * 5), aria: `${k * 5} minutes`, on: k * 5 === mi, pick: () => set(h * 60 + k * 5), style: place(k * Math.PI / 6, 128, k * 5 === mi, false) }));
+    const deg = hours ? (h % 12) * 30 : mi * 6, len = hours ? R(h > 11) : 128;
+    const big = (on) => `height:60px;padding:0 14px;border:0;border-radius:var(--rc);font-size:40px;font-weight:700;line-height:1;background:${on ? 'var(--bluesoft)' : 'transparent'}`;
+    return {
+      themeClass: this.props.theme === 'dark' ? 'app-dark' : 'app-light',
+      hh: p2(h), mm: p2(mi), onHours: hours, onMinutes: !hours, hourStyle: big(hours), minuteStyle: big(!hours), hourLabel: `Hour, ${h}`, minuteLabel: `Minute, ${mi}`,
+      pickHours: () => this.setState({ part: 'h', dial: true }), pickMinutes: () => this.setState({ part: 'm', dial: true }),
+      nums, dial: s.dial, typing: !s.dial, typed: `${p2(h)}:${p2(mi)}`,
+      hand: `position:absolute;left:148.500px;top:${150 - len}px;width:3px;height:${len}px;background:var(--blue);transform-origin:50% 100%;transform:rotate(${deg}deg)`,
+      type: (e) => { const [a, b] = e.target.value.split(':').map(Number); if (!isNaN(a) && !isNaN(b)) set(a * 60 + b); },
+      swap: () => this.setState({ dial: !s.dial }), swapText: s.dial ? 'Type it instead' : 'Use the clock',
+      back1: () => set(s.m - 1), on1: () => set(s.m + 1),
+      done: () => { if (this.props.onPick) this.props.onPick(s.m); }, close: () => { if (this.props.onClose) this.props.onClose(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

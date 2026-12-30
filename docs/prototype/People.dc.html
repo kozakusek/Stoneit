@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>People</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./stoneit.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Shantell+Sans:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="position: relative; width: 390px; height: 844px; overflow: hidden; padding: 28px 20px 0; display: flex; flex-direction: column; gap: 16px">
+<header style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 38px; line-height: 1.1; font-weight: 700; letter-spacing: -0.01em">People</h1>
+<p style="margin: 0; color: var(--sub)">Phones swap updates directly, no account</p>
+</header>
+<sc-for list="{{people}}" as="p" hint-placeholder-count="2">
+<section style="border-radius: var(--rp); background: var(--card); padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span aria-hidden="true" style="flex: none; width: 52px; height: 46px; display: grid; place-items: center; font-size: 20px; font-weight: 700; background: var(--bluesoft); border-radius: var(--rs)">{{p.initial}}</span>
+<div style="display: flex; flex-direction: column; gap: 1px"><h2 class="hand" style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 700">{{p.name}}</h2><span style="font-size: 14px; color: var(--sub)">{{p.synced}}</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{p.habits}}" as="h" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span style="font-weight: 600">{{h.name}}</span><span style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--sub)"><span aria-hidden="true" style="display: flex; gap: 4px"><sc-for list="{{h.dots}}" as="d" hint-placeholder-count="3"><span class="mk" style="{{d.style}}"></span></sc-for></span>{{h.text}}</span></div>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button type="button" onClick="{{p.wave}}" aria-pressed="{{p.waved}}" style="{{p.waveStyle}}">{{p.waveText}}</button>
+<a href="ShareWith.dc.html" style="height: 48px; border: 1.5px solid var(--line); border-radius: var(--rc); display: grid; place-items: center; font-weight: 600">What I share</a>
+</div>
+</section>
+</sc-for>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<button type="button" style="min-height: 60px; padding: 8px 12px; border: 0; border-radius: var(--rb); background: var(--blue); color: var(--onblue); font-weight: 700; line-height: 1.2">Add someone nearby</button>
+<button type="button" style="min-height: 60px; padding: 8px 12px; border: 1.5px solid var(--sub); border-radius: var(--rb); background: none; font-weight: 600; line-height: 1.2">Send an update as a file</button>
+</div>
+<nav aria-label="Main" style="position: absolute; left: 0; right: 0; bottom: 0; height: 80px; padding: 0 12px 8px; background: var(--bg); border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: center; font-size: 13px; font-weight: 600; text-align: center">
+<a href="Main.dc.html" style="height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--sub)"><span style="height: 30px; display: grid; place-items: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 18.700c3-1.600 11.400-1.700 14.900-.2M7 13.900c2.300-1.400 8-1.400 10.200.1M9.300 9.300c1.500-1.100 4.300-1.100 5.700.2M11 5.300c.7-.6 1.600-.6 2.300 0"></path></svg></span>Today</a>
+<a href="LookBack.dc.html" style="height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--sub)"><span style="height: 30px; display: grid; place-items: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.200 20c-.2-2 .1-3.900 0-5.800M11.900 20.100c.2-3.700-.1-7.300.1-10.900M18.900 20c-.2-5.300.2-10.500 0-15.800"></path></svg></span>Look back</a>
+<a href="People.dc.html" aria-current="page" style="height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px"><span style="width: 54px; height: 31px; border-radius: var(--rs); background: var(--bluesoft); display: grid; place-items: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.700 10.400c-2.200 1.600-5-.1-4.900-2.900.1-2.500 2.700-4.100 4.900-2.800 2.300 1.300 2.200 4.300 0 5.700M2.600 19.800c.4-3.500 3-5.400 6.300-5.300 3.500.1 6 2 6.300 5.400M16 4.600c2.300.5 3.400 2.500 2.700 4.400-.4 1-1.200 1.700-2.300 2M18.100 14.900c2 .7 3.200 2.300 3.400 4.700"></path></svg></span>People</a>
+<a href="NewHabit.dc.html" style="height: 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--sub)"><span style="height: 30px; display: grid; place-items: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.100 4.800c-.2 4.800.1 9.600-.1 14.400M4.900 12.100c4.700-.2 9.500.1 14.200-.1"></path></svg></span>New habit</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { waved: {} }; }
+  renderVals() {
+    const dots = (n, g) => Array.from({ length: g }, (_, k) => ({ style: `width:13px;height:11px;border:1.5px solid var(--${k < n ? 'blue' : 'sub'});background:${k < n ? 'var(--blue)' : 'transparent'}` }));
+    const P = [
+      { name: 'Ola', synced: 'Updated yesterday, 18:40', habits: [{ name: 'Swim', dots: dots(2, 2), text: '2 of 2 this week' }, { name: 'Walk', dots: dots(1, 3), text: '1 of 3 this week' }] },
+      { name: 'Marek', synced: 'Updated on Sunday', habits: [{ name: 'Guitar', dots: [], text: 'Goal met last week' }] }
+    ];
+    return {
+      themeClass: this.props.theme === 'dark' ? 'app-dark' : 'app-light',
+      people: P.map((p) => { const w = !!this.state.waved[p.name]; return { ...p, initial: p.name[0], waved: w, wave: () => this.setState({ waved: { ...this.state.waved, [p.name]: !w } }), waveText: w ? 'Wave will be sent' : `Wave to ${p.name}`, waveStyle: `height:48px;padding:0;border-radius:var(--rc);font-weight:600;border:1.5px solid var(--${w ? 'blue' : 'line'});background:${w ? 'var(--bluesoft)' : 'transparent'};transition:background-color .2s ease-out` }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reminders</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./stoneit.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Shantell+Sans:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="width: 390px; height: 844px; overflow: hidden; padding: 16px 20px 24px; display: flex; flex-direction: column; gap: 14px">
+<header style="display: flex; align-items: center; gap: 4px; height: 48px; margin-left: -12px">
+<a href="Main.dc.html" aria-label="Back to Today" style="width: 48px; height: 48px; display: grid; place-items: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.200 5.100c-2.400 2.200-4.700 4.500-7 7 2.300 2.200 4.600 4.500 6.900 6.900"></path></svg></a>
+<h1 style="margin: 0; font-size: 28px; font-weight: 700">Reminders</h1>
+</header>
+<sc-for list="{{sections}}" as="s" hint-placeholder-count="2">
+<section style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; padding-left: 4px; font-size: 15px; font-weight: 600; color: var(--sub)">{{s.name}}</h2>
+<div style="border-radius: var(--rp); background: var(--card); padding: 0 14px 0 16px">
+<sc-for list="{{s.rows}}" as="r" hint-placeholder-count="3">
+<div style="{{r.style}}">
+<a href="HabitReminder.dc.html" aria-label="{{r.aria}}" style="flex: 1; min-width: 0; min-height: 56px; display: flex; flex-direction: column; justify-content: center; gap: 2px"><span style="font-weight: 600">{{r.name}}</span><span style="font-size: 14px; color: var(--sub)">{{r.when}}</span></a>
+<button type="button" role="switch" aria-checked="{{r.on}}" aria-label="{{r.name}}" onClick="{{r.flip}}" style="{{r.track}}"><span style="{{r.knob}}"></span></button>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-for>
+<section style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; padding-left: 4px; font-size: 15px; font-weight: 600; color: var(--sub)">Keep it quiet</h2>
+<div style="border-radius: var(--rp); background: var(--card); padding: 0 14px 0 16px">
+<div style="min-height: 62px; display: flex; align-items: center; justify-content: space-between"><span style="font-weight: 600">Grouped, at most</span>
+<span style="display: flex; align-items: center; gap: 6px"><button type="button" onClick="{{less}}" aria-label="Fewer reminders" style="width: 48px; height: 48px; border: 0; border-radius: var(--rc); background: var(--bg); font-size: 20px; font-weight: 600">−</button><span aria-live="polite" style="width: 72px; text-align: center; font-weight: 700">{{maxText}}</span><button type="button" onClick="{{more}}" aria-label="More reminders" style="width: 48px; height: 48px; border: 0; border-radius: var(--rc); background: var(--bg); font-size: 20px; font-weight: 600">+</button></span></div>
+<button type="button" style="width: 100%; min-height: 56px; padding: 0; border: 0; border-top: 1px solid var(--line); background: none; display: flex; align-items: center; justify-content: space-between; font-weight: 600"><span>Quiet hours</span><span style="font-weight: 500; color: var(--sub)">22:00 to 07:30</span></button>
+</div>
+</section>
+<button type="button" onClick="{{pause}}" aria-pressed="{{paused}}" style="margin-top: auto; flex: none; height: 56px; border: 1.5px solid var(--sub); border-radius: var(--rb); background: none; font-weight: 600">{{pauseText}}</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { on: { start: true, end: true, vit: true, water: false, walk: true }, max: 3, paused: false }; }
+  renderVals() {
+    const s = this.state;
+    const S = [
+      ['The day', [['start', 'Start of day, 08:00', 'Shows what is planned'], ['end', 'End of day, 21:00', 'Asks only about what is missing']]],
+      ['Single habits', [['vit', 'Vitamins', 'At 08:00 and 20:00'], ['water', 'Water', 'At midday, if fewer than 3 so far'], ['walk', 'Walk', '20:00 if not done. Fading out']]]
+    ];
+    return {
+      themeClass: this.props.theme === 'dark' ? 'app-dark' : 'app-light',
+      sections: S.map(([name, rows]) => ({ name, rows: rows.map(([id, n, when], i) => {
+        const on = s.on[id] && !s.paused;
+        return { name: n, when, on, aria: `${n}. ${when}. Change this reminder`, flip: () => this.setState({ paused: false, on: { ...this.state.on, [id]: !this.state.on[id] } }),
+          style: `min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px;${i ? 'border-top:1px solid var(--line)' : ''}`,
+          track: `flex:none;width:60px;height:36px;padding:4px;border:0;border-radius:18px;background:var(--${on ? 'blue' : 'sub'});transition:background-color .2s ease-out`,
+          knob: `display:block;width:28px;height:28px;border-radius:50%;background:var(--card);transform:translateX(${on ? 24 : 0}px);transition:transform .2s ease-out` };
+      }) })),
+      maxText: s.max > 6 ? 'No limit' : `${s.max} a day`, less: () => this.setState({ max: Math.max(1, s.max - 1) }), more: () => this.setState({ max: Math.min(7, s.max + 1) }),
+      paused: s.paused, pause: () => this.setState({ paused: !s.paused }), pauseText: s.paused ? 'Turn reminders back on' : 'Pause everything until tomorrow'
+    };
+  }
+}
+</script>
+</body>
+</html>

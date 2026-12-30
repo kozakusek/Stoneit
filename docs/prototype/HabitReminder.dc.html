@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Reminder for one habit</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./stoneit.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Shantell+Sans:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="position: relative; width: 390px; height: 844px; overflow: hidden; padding: 10px 20px 20px; display: flex; flex-direction: column; gap: 14px">
+<header style="display: flex; align-items: center; gap: 4px; height: 48px; margin-left: -12px">
+<a href="Reminders.dc.html" aria-label="Back to Reminders" style="width: 48px; height: 48px; display: grid; place-items: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.200 5.100c-2.400 2.200-4.700 4.500-7 7 2.300 2.200 4.600 4.500 6.900 6.900"></path></svg></a>
+<h1 style="margin: 0; font-size: 28px; font-weight: 700">Walk reminder</h1>
+</header>
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: var(--sub)">When</h2>
+<div style="display: grid; grid-template-columns: 0.7fr 1fr 1.3fr; gap: 8px"><sc-for list="{{whens}}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.style}}">{{o.label}}</button></sc-for></div>
+</section>
+<sc-if value="{{active}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; gap: 6px"><sc-for list="{{times}}" as="o" hint-placeholder-count="4"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.style}}">{{o.label}}</button></sc-for><button type="button" onClick="{{openClock}}" aria-label="Another time, open the clock" style="flex: none; width: 50px; height: 46px; padding: 0; border: 1.5px solid var(--sub); border-radius: var(--rc); background: none; display: grid; place-items: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round"><path d="M14.500 3.900c4.200 1.200 6.600 5.300 5.800 9.300-.9 4.600-5 7.500-9.500 6.900C6.300 19.500 3.300 15.600 3.700 11.200 4.100 7 7.700 3.700 12 3.600M12.100 7.400c-.1 1.700 0 3.300-.1 5 1.200.7 2.300 1.300 3.500 2.100"></path></svg></button></div>
+<div role="group" aria-label="Days" style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px"><sc-for list="{{days}}" as="d" hint-placeholder-count="7"><button type="button" onClick="{{d.pick}}" aria-label="{{d.aria}}" aria-pressed="{{d.on}}" style="{{d.style}}">{{d.label}}</button></sc-for></div>
+</div>
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: var(--sub)">How it arrives</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><sc-for list="{{hows}}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.style}}">{{o.label}}</button></sc-for></div>
+</section>
+<section style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 15px; font-weight: 600; color: var(--sub)">Over time</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{fades}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.style}}">{{o.label}}</button></sc-for></div>
+<div style="height: 212px; padding: 14px 16px; border-radius: var(--rp); background: var(--card); display: flex; flex-direction: column; justify-content: space-between">
+<div role="img" aria-label="{{fadeAria}}" style="height: 68px; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; border-bottom: 1.5px solid var(--line)">
+<sc-for list="{{weeks}}" as="w" hint-placeholder-count="12"><span style="display: flex; flex-direction: column; align-items: center; gap: 2px; padding-bottom: 3px"><sc-for list="{{w.dots}}" as="p" hint-placeholder-count="3"><span class="mk" style="{{p.style}}"></span></sc-for></span></sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: var(--sub)"><span>This week</span><span>In 12 weeks</span></div>
+<sc-if value="{{fading}}" hint-placeholder-val="{{ true }}"><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><sc-for list="{{paces}}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.style}}">{{o.label}}</button></sc-for></div></sc-if>
+<p aria-live="polite" style="margin: 0; font-size: 15px; line-height: 1.3; font-weight: 600">{{fadeText}}</p>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{off}}" hint-placeholder-val="{{ false }}">
+<p style="margin: 0; padding: 18px; border-radius: var(--rp); background: var(--card); font-size: 18px; line-height: 1.35; font-weight: 600">No reminders for Walk. Its cue is the end of work.</p>
+</sc-if>
+<a href="Reminders.dc.html" style="margin-top: auto; height: 54px; flex: none; border-radius: var(--rb); background: var(--blue); color: var(--onblue); display: grid; place-items: center; font-size: 18px; font-weight: 700">Save</a>
+<sc-if value="{{clock}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; background: var(--scrim); display: flex; align-items: flex-end"><dc-import name="TimePicker" theme="{{theme}}" value="{{clockValue}}" on-pick="{{clockPick}}" on-close="{{clockClose}}" hint-size="390px,548px"></dc-import></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { when: 'if', time: '20:00', days: [0, 3, 5], how: 'Silent', fade: true, pace: 2 }; }
+  renderVals() {
+    const s = this.state; const fm = (m) => String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    const set = (o) => () => this.setState(o);
+    const chip = (on, h) => `height:${h || 48}px;padding:0;border-radius:var(--rc);font-weight:600;font-size:15px;white-space:nowrap;border:1.5px solid var(--${on ? 'blue' : 'line'});background:${on ? 'var(--bluesoft)' : 'transparent'};transition:background-color .2s ease-out`;
+    const D = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    const start = s.days.length, count = (w) => s.fade ? Math.max(0, start - Math.floor(w / s.pace)) : start;
+    const end = start * s.pace;
+    const h = Math.min(18, Math.floor(62 / Math.max(3, start)) - 2);
+    return {
+      theme: this.props.theme ?? 'light', themeClass: this.props.theme === 'dark' ? 'app-dark' : 'app-light',
+      whens: [['off', 'Off'], ['at', 'Always at'], ['if', 'If not done by']].map(([k, label]) => ({ label, on: s.when === k, pick: set({ when: k }), style: chip(s.when === k) })),
+      active: s.when !== 'off', off: s.when === 'off',
+      times: [...new Set(['08:00', '13:00', '20:00', s.time])].sort().map((t) => ({ label: t, on: s.time === t, pick: set({ time: t }), style: chip(s.time === t, 46) + ';flex:1' })),
+      clock: !!s.clock, openClock: set({ clock: true }), clockClose: set({ clock: false }), clockValue: 1050, clockPick: (m) => this.setState({ time: fm(m), clock: false }),
+      days: D.map((d, k) => { const on = s.days.includes(k); return { label: d[0], aria: d, on, pick: set({ days: on ? s.days.filter((x) => x !== k) : [...s.days, k] }), style: chip(on, 44) }; }),
+      hows: ['Silent', 'Vibrate', 'Sound'].map((t) => ({ label: t, on: s.how === t, pick: set({ how: t }), style: chip(s.how === t, 44) })),
+      fades: [[true, 'Let it fade'], [false, 'Keep it the same']].map(([v, label]) => ({ label, on: s.fade === v, pick: set({ fade: v }), style: chip(s.fade === v, 44) })),
+      paces: [[1, 'Quick'], [2, 'Steady'], [4, 'Slow']].map(([v, label]) => ({ label, on: s.pace === v, pick: set({ pace: v }), style: chip(s.pace === v, 44) })),
+      fading: s.fade,
+      weeks: Array.from({ length: 12 }, (_, w) => { const n = count(w); return { dots: n ? Array.from({ length: n }, () => ({ style: `flex:none;width:21px;height:${h}px;background:var(--blue)` })) : [{ style: 'width:5px;height:5px;border-radius:50%;background:var(--sub);margin-bottom:4px' }] }; }),
+      fadeAria: s.fade ? `Reminders fall from ${start} a week to none` : `${start} reminders every week`,
+      fadeText: !start ? 'Pick at least one day.' : s.fade ? `One fewer every ${s.pace === 1 ? 'week' : s.pace + ' weeks'}${end <= 12 ? `, none after week ${end}` : ''}. You can stop or reverse this.` : `${start} a week until you change it.`
+    };
+  }
+}
+</script>
+</body>
+</html>

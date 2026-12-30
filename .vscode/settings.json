@@ -1,0 +1,5 @@
+{
+  // The Java extension starts a Gradle daemon on its own cut-down runtime (no jlink),
+  // which command-line builds then reuse and fail on. Kotlin/Android gains nothing from it.
+  "java.import.gradle.enabled": false
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your own schedule</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./stoneit.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Shantell+Sans:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="width: 390px; height: 900px; overflow: hidden; padding: 10px 20px 22px; display: flex; flex-direction: column; gap: 14px">
+<header style="display: flex; align-items: center; gap: 4px; height: 50px; margin-left: -12px">
+<a href="NewHabit.dc.html" aria-label="Back to New habit" style="width: 48px; height: 48px; display: grid; place-items: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.200 5.100c-2.400 2.200-4.700 4.500-7 7 2.300 2.200 4.600 4.500 6.900 6.900"></path></svg></a>
+<h1 style="margin: 0; font-size: 28px; font-weight: 700">Your own schedule</h1>
+</header>
+<div role="group" aria-label="Kind of schedule" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{modes}}" as="o" hint-placeholder-count="6"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="{{o.style}}">{{o.label}}</button></sc-for></div>
+<div style="height: 184px; display: flex; flex-direction: column; justify-content: center; gap: 12px">
+<sc-for list="{{steppers}}" as="s" hint-placeholder-count="1"><div style="display: flex; align-items: center; gap: 10px"><span style="flex: 1; font-weight: 600">{{s.label}}</span><button type="button" onClick="{{s.less}}" aria-label="{{s.lessLabel}}" style="width: 52px; height: 50px; border: 0; border-radius: var(--rc); background: var(--card); font-size: 22px; font-weight: 600">−</button><span aria-live="polite" style="width: 44px; text-align: center; font-size: 30px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums">{{s.value}}</span><button type="button" onClick="{{s.more}}" aria-label="{{s.moreLabel}}" style="width: 52px; height: 50px; border: 0; border-radius: var(--rc); background: var(--card); font-size: 22px; font-weight: 600">+</button></div></sc-for>
+<sc-for list="{{chipRows}}" as="r" hint-placeholder-count="1"><div style="display: flex; flex-direction: column; gap: 4px"><sc-if value="{{r.label}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: var(--sub)">{{r.label}}</span></sc-if><div style="{{r.grid}}"><sc-for list="{{r.chips}}" as="c" hint-placeholder-count="7"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" aria-label="{{c.aria}}" style="{{c.style}}">{{c.label}}</button></sc-for></div></div></sc-for>
+</div>
+<p aria-live="polite" style="margin: 0; min-height: 52px; font-size: 20px; line-height: 1.3; font-weight: 600">{{sentence}}</p>
+<section role="img" aria-label="{{previewLabel}}" style="display: flex; flex-direction: column; gap: 2px">
+<svg aria-hidden="true" width="350" height="8" viewBox="0 0 350 8" fill="none" stroke="var(--ink)" stroke-width="2.200" stroke-linecap="round"><path d="M2 4.400c42-2 88 .9 132-.3 50-1.200 92 1.400 134 .2 30-.8 55-.9 80 .3"></path></svg>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); padding-top: 4px; font-size: 13px; font-weight: 600; color: var(--sub); text-align: center"><sc-for list="{{names}}" as="d" hint-placeholder-count="7"><span>{{d}}</span></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr))"><sc-for list="{{cells}}" as="c" hint-placeholder-count="42"><span class="mkw" style="position: relative; height: 34px; display: grid; place-items: center; font-size: 14px; font-variant-numeric: tabular-nums"><span class="mk" style="{{c.mark}}"></span><span style="{{c.text}}">{{c.n}}</span></span></sc-for></div>
+</section>
+<a href="NewHabit.dc.html" style="margin-top: auto; flex: none; height: 56px; border-radius: var(--rb); background: var(--blue); color: var(--onblue); display: grid; place-items: center; font-size: 18px; font-weight: 700">Use this schedule</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { mode: 'after', every: 3, unit: 'days', gap: 10, dates: [1, 15], nth: 1, wd: 0, on: 5, off: 2, two: [0, 1, 2, 10, 11] }; }
+  renderVals() {
+    const s = this.state, set = (o) => () => this.setState(o);
+    const D = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], N = ['first', 'second', 'third', 'fourth', 'last'];
+    const chip = (on, h, f) => `height:${h}px;padding:0;border-radius:var(--rc);font-size:${f || 15}px;font-weight:600;line-height:1.15;border:1.5px solid var(--${on ? 'blue' : 'line'});background:${on ? 'var(--bluesoft)' : 'transparent'};transition:background-color .2s ease-out`;
+    const step = (label, key, min, max) => ({ label, value: s[key], less: set({ [key]: Math.max(min, s[key] - 1) }), more: set({ [key]: Math.min(max, s[key] + 1) }), lessLabel: `${label}: fewer`, moreLabel: `${label}: more` });
+    const row = (chips, cols, label) => ({ label, chips, grid: `display:grid;grid-template-columns:repeat(${cols},minmax(0,1fr));gap:5px` });
+    const flip = (key, v) => () => this.setState({ [key]: s[key].includes(v) ? s[key].filter((x) => x !== v) : [...s[key], v].sort((a, b) => a - b) });
+    const ord = (n) => n === 32 ? 'last day' : n + (n % 10 === 1 && n !== 11 ? 'st' : n % 10 === 2 && n !== 12 ? 'nd' : n % 10 === 3 && n !== 13 ? 'rd' : 'th');
+    const join = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+    let steppers = [], chipRows = [], sentence = '', hit = () => false, soft = () => false;
+    const day = 86400000, base = Date.UTC(2026, 11, 28), today = 2;
+    const date = (i) => new Date(base + i * day), last = (d) => new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+    if (s.mode === 'every') {
+      steppers = [step('Every', 'every', 2, 60)];
+      chipRows = [row(['days', 'weeks', 'months'].map((u) => ({ label: u, aria: u, on: s.unit === u, pick: set({ unit: u }), style: chip(s.unit === u, 46) })), 3)];
+      sentence = `Water the plants every ${s.every} ${s.unit}.`;
+      hit = (i, d) => i >= today && (s.unit === 'months' ? i === today : (i - today) % (s.every * (s.unit === 'weeks' ? 7 : 1)) === 0);
+    } else if (s.mode === 'after') {
+      steppers = [step('Days to wait', 'gap', 1, 90)];
+      sentence = `Water the plants ${s.gap} ${s.gap === 1 ? 'day' : 'days'} after I last did it.`;
+      hit = (i) => i === today; soft = (i) => i > today && (i - today) % s.gap === 0;
+    } else if (s.mode === 'dates') {
+      chipRows = [row(Array.from({ length: 32 }, (_, k) => k + 1).map((n) => ({ label: n === 32 ? 'End' : n, aria: n === 32 ? 'Last day of the month' : `Day ${n}`, on: s.dates.includes(n), pick: flip('dates', n), style: chip(s.dates.includes(n), 42, 14) })), 8)];
+      sentence = s.dates.length ? `Water the plants on the ${join(s.dates.map(ord))} of each month.` : 'Pick at least one day.';
+      hit = (i, d) => i >= today && (s.dates.includes(d.getUTCDate()) || (s.dates.includes(32) && d.getUTCDate() === last(d)));
+    } else if (s.mode === 'nth') {
+      chipRows = [row(N.map((n, k) => ({ label: n[0].toUpperCase() + n.slice(1), aria: n, on: s.nth === k, pick: set({ nth: k }), style: chip(s.nth === k, 46, 14) })), 5), row(D.map((n, k) => ({ label: n.slice(0, 3), aria: n, on: s.wd === k, pick: set({ wd: k }), style: chip(s.wd === k, 46, 14) })), 7)];
+      sentence = `Water the plants on the ${N[s.nth]} ${D[s.wd]} of each month.`;
+      hit = (i, d) => i >= today && i % 7 === s.wd && (s.nth === 4 ? d.getUTCDate() + 7 > last(d) : Math.ceil(d.getUTCDate() / 7) === s.nth + 1);
+    } else if (s.mode === 'cycle') {
+      steppers = [step('Days on', 'on', 1, 60), step('Days off', 'off', 1, 60)];
+      sentence = `Water the plants ${s.on === 1 ? 'one day' : s.on + ' days in a row'}, then rest for ${s.off}.`;
+      hit = (i) => i >= today && (i - today) % (s.on + s.off) < s.on;
+    } else {
+      chipRows = [0, 1].map((w) => row(D.map((n, k) => { const v = w * 7 + k; return { label: n.slice(0, 3), aria: `Week ${w + 1}, ${n}`, on: s.two.includes(v), pick: flip('two', v), style: chip(s.two.includes(v), 46, 14) }; }), 7, w ? 'The next week' : 'One week'));
+      const list = (w) => s.two.filter((v) => Math.floor(v / 7) === w).map((v) => D[v % 7].slice(0, 3));
+      sentence = `Water the plants on ${join(list(0)) || 'no days'}, then ${join(list(1)) || 'no days'} the week after.`;
+      hit = (i) => i >= today && s.two.includes(i % 14);
+    }
+    const M = [['after', 'After the last time'], ['every', 'Every few days'], ['dates', 'Dates in the month'], ['nth', 'First or last weekday'], ['cycle', 'On, then off'], ['two', 'Two-week pattern']];
+    const cells = Array.from({ length: 42 }, (_, i) => { const d = date(i), a = hit(i, d), b = !a && soft(i, d); return { n: d.getUTCDate(), a,
+      mark: `position:absolute;left:50%;top:50%;width:34px;height:29px;margin:-14.500px 0 0 -17px;${a ? 'background:var(--blue)' : b ? 'border:1.6px solid var(--blue)' : ''}`,
+      text: `position:relative;font-weight:${a || b || i === today ? 700 : 400};color:var(--${a ? 'onblue' : i < today ? 'sub' : 'ink'})` }; });
+    return {
+      themeClass: this.props.theme === 'dark' ? 'app-dark' : 'app-light',
+      modes: M.map(([k, label]) => ({ label, on: s.mode === k, pick: set({ mode: k }), style: chip(s.mode === k, 48) })),
+      steppers, chipRows, sentence, names: D.map((d) => d.slice(0, 3)), cells, previewLabel: `Next six weeks: ${cells.filter((c) => c.a).length} days planned`
+    };
+  }
+}
+</script>
+</body>
+</html>

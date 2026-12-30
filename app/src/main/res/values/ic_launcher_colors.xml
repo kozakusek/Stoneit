@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="icon_background">#C9DBE3</color>
+    <color name="icon_pebble">#2B5E78</color>
+    <color name="icon_band">#E8D8C3</color>
+</resources>

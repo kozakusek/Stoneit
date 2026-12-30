@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Does it still pull at you?</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./stoneit.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Shantell+Sans:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="width: 390px; height: 844px; overflow: hidden; padding: 20px 20px 28px; display: flex; flex-direction: column">
+<header style="display: flex; justify-content: space-between; align-items: center; height: 48px"><span style="padding-left: 4px; font-size: 18px; font-weight: 700">Coffee</span><a href="CutDetail.dc.html" style="height: 48px; padding: 0 8px; display: flex; align-items: center; font-weight: 600; color: var(--sub)">Not now</a></header>
+<sc-if value="{{asking}}" hint-placeholder-val="{{ true }}">
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 22px">
+<h1 style="margin: 0; font-size: 32px; line-height: 1.2; font-weight: 700">Last week, how often did coffee after lunch pull at you?</h1>
+<div style="display: flex; flex-direction: column; gap: 6px; color: var(--sub)"><sc-for list="{{past}}" as="p" hint-placeholder-count="2"><span style="display: flex; justify-content: space-between; max-width: 230px"><span>{{p.month}}</span><span style="font-weight: 600">{{p.said}}</span></span></sc-for></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px"><sc-for list="{{answers}}" as="a" hint-placeholder-count="4"><button type="button" onClick="{{a.pick}}" style="height: 60px; border: 0; border-radius: var(--rb); background: var(--card); font-size: 18px; font-weight: 600">{{a.label}}</button></sc-for></div>
+<p style="margin: 0; height: 60px; display: grid; place-items: end center; font-size: 14px; color: var(--sub)">Asked every four weeks. You can change that.</p>
+</sc-if>
+<sc-if value="{{offering}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px">
+<h1 style="margin: 0; font-size: 32px; line-height: 1.2; font-weight: 700">{{offer.title}}</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.45; color: var(--sub)">{{offer.text}}</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px"><sc-for list="{{offer.choices}}" as="c" hint-placeholder-count="3"><button type="button" onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button></sc-for></div>
+<div style="height: 60px; display: grid; place-items: end center"><button type="button" onClick="{{again}}" style="height: 48px; padding: 0 16px; border: 0; background: none; font-weight: 600; color: var(--sub)">Change my answer</button></div>
+</sc-if>
+<sc-if value="{{done}}" hint-placeholder-val="{{ false }}">
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px">
+<h1 style="margin: 0; font-size: 32px; line-height: 1.2; font-weight: 700">{{result.title}}</h1>
+<p style="margin: 0; font-size: 18px; line-height: 1.45; color: var(--sub)">{{result.text}}</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px"><a href="CutDetail.dc.html" style="height: 60px; border-radius: var(--rb); background: var(--sand); color: var(--onsand); display: grid; place-items: center; font-size: 18px; font-weight: 700">Done</a><button type="button" onClick="{{again}}" style="height: 52px; border: 0; background: none; font-weight: 600; color: var(--sub)">Undo</button></div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"start":{"editor":"enum","options":["question","offer"],"default":"question"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { a: props.start === 'offer' ? 3 : null, r: null }; }
+  renderVals() {
+    const s = this.state;
+    const A = ['Most days', 'A few times', 'Once or twice', 'Not at all'];
+    const same = { title: 'Nothing changes', text: 'The limit and the plan stay as they are. The question comes back in four weeks.' };
+    const O = [
+      { title: 'The pull can last', text: 'Old habits can stay in the background even when you act differently. Another thing to do instead might fit better.', c: [['Keep the plan as it is', same], ['Try something else instead', { title: 'Pick a new swap', text: 'Your limit stays the same. You can change what you do instead under Edit plan.' }]] },
+      { title: 'Ready for one fewer?', text: 'The limit is three a day. You can go to two now, or stay here as long as you like.', c: [['Go to two a day', { title: 'Two a day from tomorrow', text: 'You can go back to three whenever you want.' }], ['Stay at three', same]] },
+      { title: 'Try four weeks without counting?', text: 'Coffee leaves your list. After four weeks you get one question: are you still happy with how much you drink?', c: [['Try four weeks without counting', { title: 'Coffee is resting until 27 January', text: 'No limit to watch and no pauses. One tap brings back the plan and your record.' }], ['Keep counting', same]] }
+    ];
+    const o = s.a === null ? O[0] : O[Math.min(s.a, 2)];
+    return {
+      themeClass: this.props.theme === 'dark' ? 'app-dark' : 'app-light',
+      asking: s.a === null, offering: s.a !== null && !s.r, done: !!s.r,
+      past: [{ month: '4 November', said: 'Most days' }, { month: '2 December', said: 'A few times' }],
+      answers: A.map((label, a) => ({ label, pick: () => this.setState({ a }) })),
+      offer: { title: o.title, text: o.text, choices: o.c.map(([label, r], i) => ({ label, pick: () => this.setState({ r }), style: `height:60px;border-radius:var(--rb);font-size:18px;font-weight:${i ? 600 : 700};border:${i ? '1.5px solid var(--line)' : '0'};background:${i ? 'none' : 'var(--sand)'};color:var(--${i ? 'ink' : 'onsand'})` })) },
+      result: s.r || same, again: () => this.setState({ a: null, r: null })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Habits on their own</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="./stoneit.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Shantell+Sans:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div class="{{themeClass}}" style="width: 390px; height: 844px; overflow: hidden; padding: 16px 20px 28px; display: flex; flex-direction: column">
+<header style="display: flex; align-items: center; gap: 4px; height: 48px; margin-left: -12px">
+<a href="LookBack.dc.html" aria-label="Back to Look back" style="width: 48px; height: 48px; display: grid; place-items: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.200 5.100c-2.400 2.200-4.700 4.500-7 7 2.300 2.200 4.600 4.500 6.900 6.900"></path></svg></a>
+<h1 style="margin: 0; font-size: 28px; font-weight: 700">On their own</h1>
+</header>
+<p style="margin: 14px 0 0; font-size: 22px; line-height: 1.25; font-weight: 600">Three habits no longer need the app. Walk is trying it out.</p>
+<div style="flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 6px; padding-bottom: 28px">
+<sc-for list="{{stones}}" as="s" hint-placeholder-count="4"><button type="button" onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="{{s.style}}"><span class="hand" style="font-size: 20px; font-weight: 700; line-height: 1.2">{{s.name}}</span><span style="font-size: 14px">{{s.when}}</span></button></sc-for>
+</div>
+<section aria-live="polite" style="border-radius: var(--rp); background: var(--card); padding: 16px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px"><h2 style="margin: 0; font-size: 18px; font-weight: 700">{{sel.name}}</h2><span style="color: var(--sub)">{{sel.text}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><a href="Main.dc.html" style="height: 50px; border: 1.5px solid var(--line); border-radius: var(--rc); display: grid; place-items: center; font-weight: 600">Bring it back</a><a href="HabitDetail.dc.html" style="height: 50px; border: 1.5px solid var(--line); border-radius: var(--rc); display: grid; place-items: center; font-weight: 600">See its record</a></div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { i: 0 }; }
+  renderVals() {
+    const S = [
+      { name: 'Walk', when: 'Until 27 January', w: 188, trial: true, text: 'Resting for four weeks. Then one question.' },
+      { name: 'Journal', when: 'Since November', w: 232, text: 'Recorded for 14 weeks before you let it go.' },
+      { name: 'Make the bed', when: 'Since September', w: 278, text: 'Recorded for 6 weeks before you let it go.' },
+      { name: 'Floss', when: 'Since July', w: 324, text: 'Recorded for 11 weeks before you let it go.' }
+    ];
+    const X = [-4, 8, -7, 0];
+    return {
+      themeClass: this.props.theme === 'dark' ? 'app-dark' : 'app-light',
+      stones: S.map((s, i) => ({ ...s, on: this.state.i === i, pick: () => this.setState({ i }),
+        style: `flex:none;width:${s.w}px;height:78px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:translateX(${X[i]}px);border-radius:${['44% 56% 38% 62% / 66% 52% 48% 40%', '30% 46% 34% 40% / 62% 48% 56% 42%', '38% 30% 44% 32% / 52% 66% 40% 54%', '26% 34% 24% 36% / 64% 54% 48% 58%'][i]};border:2px ${s.trial ? 'dashed var(--sub)' : 'solid var(--blue)'};background:${s.trial ? 'transparent' : 'var(--blue)'};color:var(--${s.trial ? 'ink' : 'onblue'});${this.state.i === i ? 'outline:3px solid var(--ink);outline-offset:-9px' : ''}` })),
+      sel: S[this.state.i]
+    };
+  }
+}
+</script>
+</body>
+</html>
