@@ -3,6 +3,8 @@ import com.android.build.api.artifact.SingleArtifact
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.androidx.room)
 }
 
 android {
@@ -40,6 +42,11 @@ android {
     }
 }
 
+// Every version of the database is written here, so upgrades can be tested.
+room3 {
+    schemaDirectory("$projectDir/schemas")
+}
+
 /** Hands the final manifest of every build type to the unit tests. */
 abstract class MergedManifestsArgument : CommandLineArgumentProvider {
     @get:InputFiles
@@ -69,8 +76,16 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.room.runtime)
+    ksp(libs.androidx.room.compiler)
+    constraints {
+        implementation(libs.kotlinx.serialization.core) {
+            because("Compose brings 1.7.3, and the tests for database upgrades need 1.8.1")
+        }
+    }
     debugImplementation(libs.androidx.compose.ui.tooling)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(libs.androidx.room.testing)
 }

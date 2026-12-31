@@ -73,7 +73,7 @@ Only events are stored. Every count, goal and chart is worked out from them, so 
 | Record | Fields |
 | --- | --- |
 | Habit | id, name, icon, group, kind (goal or limit), cue (“right after…”), order, state (active, trying alone, on its own, archived), created |
-| Schedule | habit, rule, amount, period, start date, end date |
+| Schedule | habit, rule with its numbers and days, start date, end date |
 | Entry | id, habit, instant, time zone offset, habit day, note, source (app, widget, notification), created, changed, removed at |
 | Reminder | habit, kind (at a time, if not done by), time, days, alert style, fading pace, current step |
 | Group | id, name, order |
@@ -101,6 +101,15 @@ Only events are stored. Every count, goal and chart is worked out from them, so 
 - **Travel keeps times as they were lived.** An entry at 14:20 in Warsaw still reads 14:20 after landing in Tokyo.
 - **A date that does not exist moves to the last day.** “The 31st” is the 30th in April. The schedule preview shows this.
 - **Removed entries can be put back.** They stay marked as removed for 30 days, then are deleted for good.
+- **A rule changed in the middle of a week or month judges all of it.** Earlier weeks and months keep the old rule.
+- **Only full weeks and months are judged.** A habit started on a Thursday is first judged the week after.
+- **“5 days after the last time” is due from the start date** until it is first recorded. Later it stays due until recorded. It has no fixed days, so no day counts as met or missed.
+- **Recording on another day does not move planned dates.** The entry is kept, and “every 2 weeks” stays on its dates.
+- **Every month from the 31st comes back to the 31st.** After 30 April comes 31 May.
+- **Two dates on the same day are one.** In April, “the 30th” and “the last day” ask for one recording.
+- **The day ends at midnight** unless changed. Editing the time of an entry works out its day again.
+- **Week A is the calendar week that contains the start date.** The day the week starts on is kept with the rule, so changing that setting does not move the pattern.
+- **A rule changed and changed back on the same day** keeps its old dates.
 
 ## Behaviour
 
@@ -205,7 +214,7 @@ Short, plain and factual. “2 of 6 today”, not “Keep going!”. A missed da
 | --- | --- | --- |
 | Language and screens | Kotlin with Jetpack Compose, Compose libraries [2026.12.00](https://developer.android.com/develop/ui/compose/bom) | The current stable set, and it follows system text size and theme |
 | Android versions | Target 36, minimum 26. Build with the newest SDK that the Compose libraries ask for | [Google Play requires 36](https://support.google.com/googleplay/android-developer/answer/11926878) for new apps. 26 is where adaptive icons and notification channels begin |
-| Storage | [Room 3](https://developer.android.com/jetpack/androidx/releases/room3), stable 3.0.3 | A plain database on the phone, with checked queries and upgrades |
+| Storage | [Room 3](https://developer.android.com/jetpack/androidx/releases/room3), stable 3.0.3, with [KSP](https://github.com/google/ksp) 2.3.16 while building | A plain database on the phone, with checked queries and upgrades. KSP writes the database code and is not part of the app |
 | Settings | DataStore | Small and safe to read while the app draws |
 | Widget | [Glance](https://developer.android.com/jetpack/androidx/releases/glance), stable 1.2.0 | Same way of building as the app |
 | Reminders | AlarmManager, approximate by default | Exact alarms are off by default since Android 14. The app asks for them only when a habit has a set time |
