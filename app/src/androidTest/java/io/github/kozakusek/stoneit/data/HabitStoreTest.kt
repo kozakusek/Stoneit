@@ -145,4 +145,30 @@ class HabitStoreTest {
         store.changeRule(habit, everyTwoWeeks)
         assertEquals(listOf(Triple(everyTwoWeeks, "2026-12-30", null)), schedules(habit))
     }
+
+    @Test
+    fun todayReadsRecentDaysAndTheLastOneBefore() = runBlocking {
+        val walk = store.addHabit("Walk", "boot", daily)
+        val plants = store.addHabit("Plants", "leaf", daily)
+        suspend fun recordAt(habit: Long, at: String) {
+            now = at
+            store.record(habit, EntrySource.APP)
+        }
+        recordAt(plants, "2026-10-01T12:00:00Z")
+        recordAt(plants, "2026-10-09T12:00:00Z")
+        recordAt(walk, "2026-12-29T12:00:00Z")
+        recordAt(walk, "2026-12-30T12:00:00Z")
+        recordAt(walk, "2026-12-30T13:00:00Z")
+        store.removeEntry(store.record(walk, EntrySource.APP))
+        assertEquals(
+            listOf(
+                DoneDay(walk, LocalDate.parse("2026-12-29")),
+                DoneDay(walk, LocalDate.parse("2026-12-30")),
+                DoneDay(walk, LocalDate.parse("2026-12-30")),
+                DoneDay(plants, LocalDate.parse("2026-10-09")),
+            ),
+            database.entries().doneSince(LocalDate.parse("2026-12-01")).first()
+                .sortedWith(compareBy({ it.habitId }, { it.habitDay })),
+        )
+    }
 }

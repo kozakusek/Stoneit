@@ -5,6 +5,7 @@ import androidx.room3.ForeignKey
 import androidx.room3.Index
 import androidx.room3.PrimaryKey
 import io.github.kozakusek.stoneit.schedule.Rule
+import io.github.kozakusek.stoneit.schedule.Schedule
 import java.time.Instant
 import java.time.LocalDate
 import java.time.OffsetDateTime
@@ -59,7 +60,9 @@ data class HabitSchedule(
     val startDate: LocalDate,
     /** The last day it applied, or null while it is in use. */
     val endDate: LocalDate?,
-)
+) {
+    fun toSchedule() = Schedule(rule, startDate, endDate)
+}
 
 @Entity(
     tableName = "entry",

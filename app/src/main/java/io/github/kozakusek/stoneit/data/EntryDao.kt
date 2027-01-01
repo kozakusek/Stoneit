@@ -13,6 +13,18 @@ interface EntryDao {
     @Query("SELECT habitDay FROM entry WHERE habitId = :habitId AND removedAt IS NULL ORDER BY habitDay")
     fun doneDays(habitId: Long): Flow<List<LocalDate>>
 
+    /**
+     * What Today needs for all habits at once: every recording that counts from [from] on,
+     * and for each habit the last day before that.
+     */
+    @Query(
+        "SELECT habitId, habitDay FROM entry WHERE removedAt IS NULL AND habitDay >= :from " +
+            "UNION ALL " +
+            "SELECT habitId, MAX(habitDay) AS habitDay FROM entry WHERE removedAt IS NULL AND habitDay < :from " +
+            "GROUP BY habitId",
+    )
+    fun doneSince(from: LocalDate): Flow<List<DoneDay>>
+
     /** Includes removed entries, which stay in place with "Put back". */
     @Query("SELECT * FROM entry WHERE habitDay = :day ORDER BY instant, id")
     fun onDay(day: LocalDate): Flow<List<Entry>>
@@ -41,3 +53,6 @@ interface EntryDao {
     @Query("DELETE FROM entry WHERE removedAt <= :before")
     suspend fun deleteRemoved(before: Instant): Int
 }
+
+/** One recording of a habit, by its day. */
+data class DoneDay(val habitId: Long, val habitDay: LocalDate)

@@ -1,6 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- The words after these numbers stay the same for every number, so they are not plurals. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="PluralsCandidate">
     <string name="app_name">Stoneit</string>
     <string name="today_empty">Nothing here yet</string>
     <string name="new_habit">New habit</string>
+
+    <!-- Today -->
+    <string name="recorded_of">%1$d of %2$d recorded</string>
+    <string name="edit_or_remove_entries">Edit or remove entries</string>
+    <!-- How a row is read aloud: "Water, 4 of 6 today". -->
+    <string name="row_sentence">%1$s, %2$s</string>
+    <string name="record_now">Record %1$s now</string>
+
+    <!-- The line under a habit's name -->
+    <string name="status_next_at">Next at %1$s</string>
+    <string name="status_right_after">Right after %1$s</string>
+    <string name="status_done_today">Done today</string>
+    <string name="status_both_times_done">Both times done</string>
+    <string name="status_all_times_done">All %1$d times done</string>
+    <string name="status_nothing_planned">Nothing planned today</string>
+    <string name="status_unplanned">%1$d today, none planned</string>
+    <string name="status_counted_day">%1$d of %2$d today</string>
+    <string name="status_counted_week">%1$d of %2$d this week</string>
+    <string name="status_counted_month">%1$d of %2$d this month</string>
+    <string name="status_goal_met_day">%1$d today, goal met</string>
+    <string name="status_goal_met_week">%1$d this week, goal met</string>
+    <string name="status_goal_met_month">%1$d this month, goal met</string>
+    <string name="status_within_limit_day">%1$d of at most %2$d today</string>
+    <string name="status_within_limit_week">%1$d of at most %2$d this week</string>
+    <string name="status_within_limit_month">%1$d of at most %2$d this month</string>
+    <string name="status_limit_is_day">%1$d today, limit is %2$d</string>
+    <string name="status_limit_is_week">%1$d this week, limit is %2$d</string>
+    <string name="status_limit_is_month">%1$d this month, limit is %2$d</string>
+
+    <!-- The message after recording or removing -->
+    <!-- A habit and a time: "Water, 14:20". -->
+    <string name="habit_and_time">%1$s, %2$s</string>
+    <string name="habit_removed">%1$s removed</string>
+    <string name="add_note">Add note</string>
+    <string name="undo">Undo</string>
+    <string name="put_back">Put back</string>
+
+    <!-- Recorded today -->
+    <string name="recorded_today">Recorded today</string>
+    <string name="nothing_recorded_today">Nothing recorded today</string>
+    <string name="back_to_today">Back to Today</string>
+    <string name="edit">Edit</string>
+    <string name="remove">Remove</string>
+    <string name="removed">Removed</string>
+    <string name="entry_sentence">%1$s, %2$s, %3$s</string>
+    <string name="edit_entry_label">Edit %1$s, %2$s</string>
+    <string name="remove_entry_label">Remove %1$s, %2$s</string>
+    <string name="put_back_entry_label">Put back %1$s, %2$s</string>
+
+    <!-- Entry sheet -->
+    <string name="edit_entry">Edit entry</string>
+    <string name="close">Close</string>
+    <string name="minus_five">−5</string>
+    <string name="plus_five">+5</string>
+    <string name="five_minutes_earlier">5 minutes earlier</string>
+    <string name="five_minutes_later">5 minutes later</string>
+    <string name="now">Now</string>
+    <string name="fifteen_minutes_ago">15 min ago</string>
+    <string name="one_hour_ago">1 hour ago</string>
+    <string name="not_later_than_now">The time can’t be later than now</string>
+    <string name="counts_for_another_day">Counts for %1$s, not today</string>
+    <string name="note_label">Note, if you like</string>
+    <string name="save">Save</string>
 </resources>

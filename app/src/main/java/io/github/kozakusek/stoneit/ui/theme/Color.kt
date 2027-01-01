@@ -17,6 +17,11 @@ data class StoneitColors(
     val limit: Color,
     val onLimit: Color,
     val quietLimit: Color,
+    /** The soft fill inside habit icons. */
+    val goalTint: Color,
+    val limitTint: Color,
+    /** Laid over the screen behind a sheet. */
+    val scrim: Color,
 )
 
 val LightColors = StoneitColors(
@@ -31,6 +36,9 @@ val LightColors = StoneitColors(
     limit = Color(0xFF8F5A24),
     onLimit = Color(0xFFFFFFFF),
     quietLimit = Color(0xFFE8D8C3),
+    goalTint = Color(0xFF9DC0D0),
+    limitTint = Color(0xFFDDB98B),
+    scrim = Color(0x611C2B31),
 )
 
 val DarkColors = StoneitColors(
@@ -45,4 +53,7 @@ val DarkColors = StoneitColors(
     limit = Color(0xFFD8AB7C),
     onLimit = Color(0xFF2A1B0B),
     quietLimit = Color(0xFF43352A),
+    goalTint = Color(0xFF33606F),
+    limitTint = Color(0xFF6B4C2D),
+    scrim = Color(0x9904080A),
 )

@@ -84,7 +84,7 @@ private fun Schedule.progress(
 val Rule.isLimit: Boolean get() = this is Rule.AtMost
 
 /** The stretch of time in which recordings are counted together. */
-private val Rule.period: Period
+val Rule.period: Period
     get() = when (this) {
         is Rule.AtLeast -> per
         is Rule.AtMost -> per

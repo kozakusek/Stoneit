@@ -121,6 +121,26 @@ Only events are stored. Every count, goal and chart is worked out from them, so 
 4. “Edit or remove entries” is always visible on Today. A removed entry stays in place with “Put back” until the person leaves the screen.
 5. The widget and notifications record in the same way and can be undone from Today.
 
+Settled cases:
+
+| Case | Decision |
+| --- | --- |
+| “3 of 5 recorded” | Counts goals only. A day without coffee must not look unfinished, so limits are left out. The pictures still count coffee. |
+| A habit with nothing planned today | The row stays in place and says so. It is not counted, but can be recorded. |
+| A weekly or monthly goal | Counted until it is met, and on any day it is recorded. |
+| The pile | One stone for each counted goal, up to five. With more goals it keeps five stones and fills in proportion. |
+| More than 12 times to show in a row | One stone or block, filled when the number is reached. The text carries the count. |
+| Recording more than planned | The row shows the number, such as “3 today, goal met”. |
+| Habits without a group | They come first, without a heading. |
+| Undo | Marks the entry as removed, like “Remove”. It can still be put back in “Recorded today”. |
+| Removed entries | They stay in place, struck through, until “Recorded today” is left. |
+| Closing the sheet with the X or Back | Discards the changes. Only “Save” keeps them. A tap outside the sheet does nothing. |
+| Time of an entry | Never later than now. The sheet says so when it holds the time back. |
+| “1 hour ago” just after midnight | The entry moves to yesterday, and the sheet says which day it counts for. |
+| An entry whose time is not changed | Keeps its day, even if “My day ends at” has changed since. |
+| The app left open overnight | Today changes by itself when the day ends. |
+| Times on screen | Follow the phone’s 12 or 24 hour setting. |
+
 ### Reminders
 
 - A new habit starts with a cue (“Right after breakfast”) and its reminder off.
